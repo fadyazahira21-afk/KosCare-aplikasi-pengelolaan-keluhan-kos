@@ -1,6 +1,6 @@
 import React from 'react';
 import { Ionicons } from '@expo/vector-icons';
-import { Status } from './types';
+import type { Status } from './types/index';;
 
 export type IconName = React.ComponentProps<typeof Ionicons>['name'];
 
