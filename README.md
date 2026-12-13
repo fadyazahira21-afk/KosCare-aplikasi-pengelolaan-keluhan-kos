@@ -27,18 +27,6 @@ Penghuni melaporkan kerusakan atau masalah di kos, pemilik memantau, mengubah st
 - Tampilan modern dengan font Plus Jakarta Sans, pull-to-refresh, loading, empty state, dan toast
 - Berjalan di Android, iOS, dan web
 
-## Tangkapan layar
-
-<!-- Hapus tanda komentar ini setelah gambar ditaruh di docs/screenshots/
-| Masuk | Beranda Penghuni | Buat Laporan |
-| --- | --- | --- |
-| ![Masuk](docs/screenshots/login.png) | ![Beranda](docs/screenshots/beranda.png) | ![Form](docs/screenshots/form.png) |
-
-| Detail Laporan | Kelola Keluhan | Kelola Penghuni |
-| --- | --- | --- |
-| ![Detail](docs/screenshots/detail.png) | ![Kelola](docs/screenshots/kelola.png) | ![Penghuni](docs/screenshots/penghuni.png) |
--->
-
 ## Teknologi
 
 | Bagian | Teknologi |
