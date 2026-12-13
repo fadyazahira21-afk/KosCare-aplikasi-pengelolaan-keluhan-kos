@@ -1,4 +1,4 @@
-/// @ts-nocheckgit add .
+/// @ts-nocheck
 // Edge Function: pemilik menambah penghuni baru dari aplikasi.
 // Pembuatan akun butuh service_role key, yang TIDAK boleh ada di aplikasi.
 // Karena itu pekerjaannya dilakukan di sini (server), dan aplikasi hanya memanggilnya.
