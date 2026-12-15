@@ -11,11 +11,11 @@ import {
   useFonts, PlusJakartaSans_500Medium, PlusJakartaSans_600SemiBold,
   PlusJakartaSans_700Bold, PlusJakartaSans_800ExtraBold,
 } from '@expo-google-fonts/plus-jakarta-sans';
- 
+
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ToastProvider } from './components/Toast';
 import { C, F, IconName, shadow } from './theme';
- 
+
 import LoginScreen from './screens/LoginScreen';
 import BerandaPenghuni from './screens/BerandaPenghuni';
 import FormKeluhan from './screens/FormKeluhan';
@@ -28,10 +28,10 @@ import BerandaPemilik from './screens/BerandaPemilik';
 import KelolaKeluhan from './screens/KelolaKeluhan';
 import JadwalPerbaikan from './screens/JadwalPerbaikan';
 import KelolaPenghuni from './screens/KelolaPenghuni';
- 
+
 const Tab = createBottomTabNavigator();
 const Stack = createStackNavigator();
- 
+
 const ICONS: Record<string, [IconName, IconName]> = {
   Beranda: ['home', 'home-outline'],
   Riwayat: ['time', 'time-outline'],
@@ -40,7 +40,7 @@ const ICONS: Record<string, [IconName, IconName]> = {
   Penghuni: ['people', 'people-outline'],
   Profil: ['person', 'person-outline'],
 };
- 
+
 const tabOptions = ({ route }: any) => ({
   headerShown: false,
   tabBarActiveTintColor: C.deep,
@@ -54,7 +54,7 @@ const tabOptions = ({ route }: any) => ({
     <Ionicons name={ICONS[route.name][focused ? 0 : 1]} size={size} color={focused ? C.brandDark : color} />
   ),
 });
- 
+
 function TabsPenghuni() {
   return (
     <Tab.Navigator screenOptions={tabOptions}>
@@ -65,7 +65,7 @@ function TabsPenghuni() {
     </Tab.Navigator>
   );
 }
- 
+
 function TabsPemilik() {
   return (
     <Tab.Navigator screenOptions={tabOptions}>
@@ -77,17 +77,17 @@ function TabsPemilik() {
     </Tab.Navigator>
   );
 }
- 
+
 const Memuat = () => (
   <View style={{ flex: 1, backgroundColor: C.deep, alignItems: 'center', justifyContent: 'center' }}>
     <ActivityIndicator size="large" color="#5EE0CB" />
   </View>
 );
- 
+
 function Root() {
   const { ready, session, profile } = useAuth();
   if (!ready || (session && !profile)) return <Memuat />;
- 
+
   return (
     <Stack.Navigator
       screenOptions={{
@@ -95,7 +95,7 @@ function Root() {
         headerTintColor: '#fff',
         headerTitleStyle: { fontFamily: F.bold, fontSize: 16 },
         headerBackTitleVisible: false,
-        cardStyle: { backgroundColor: C.bg },
+        cardStyle: { backgroundColor: C.bg, flex: 1 },
       } as any}
     >
       {!profile ? (
@@ -111,14 +111,14 @@ function Root() {
     </Stack.Navigator>
   );
 }
- 
+
 export default function App() {
   const [fontsLoaded] = useFonts({
     PlusJakartaSans_500Medium, PlusJakartaSans_600SemiBold,
     PlusJakartaSans_700Bold, PlusJakartaSans_800ExtraBold,
   });
   if (!fontsLoaded) return <Memuat />;
- 
+
   return (
     <SafeAreaProvider>
       <AuthProvider>
